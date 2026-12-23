@@ -18,6 +18,7 @@ export function Intro() {
         <div className="copy">
           <h1 id="title">{first} {last} — senior software developer<span>.</span></h1>
           <p>{siteData.intro}</p>
+          <p style={{ fontSize: 12, letterSpacing: "0.04em", color: "var(--highlight)", marginTop: 14 }}>Every branch is a chapter. Click the tree to start a new timeline.</p>
         </div>
         <nav className="links" aria-label="Connect">
           {siteData.socials.map((s) => <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer">{s.label} ↗</a>)}
