@@ -1,49 +1,44 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist_Mono, Inter, Manrope } from "next/font/google";
 import "./globals.css";
-import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
-import { CursorFollower } from "@/components/CursorFollower";
 import { ChatBot } from "@/components/ChatBot";
+import { StageProvider } from "@/components/Stage";
+import { RadioCard, RadioGate, RadioProvider } from "@/components/Radio";
+import { Shell } from "@/components/Chrome";
+import { SceneMount } from "@/components/SceneMount";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
+const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
+const manrope = Manrope({ variable: "--font-manrope", subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Dhiraj Singh - Sr. Software Engineer | React, Next.js, Flutter & Full-Stack Developer",
+  title: "Dhiraj Singh - Senior Software Developer | React, Next.js, Flutter, GenAI & Full-Stack",
   description:
-    "4+ years of experience building scalable full-stack, web, and mobile applications using React, Next.js, Flutter, Node.js, Kotlin & Python.",
+    "4+ years of experience building cross-platform mobile apps and full-stack web products using Flutter, React, Next.js, Node.js, FastAPI & Python — with GenAI (LLM-driven voice and vision) integrations.",
   openGraph: {
-    title: "Dhiraj Singh - Sr. Software Engineer",
+    title: "Dhiraj Singh - Senior Software Developer",
     description:
-      "Full-Stack & Web Development | React | Next.js | Flutter | Node.js | Kotlin | Python | Clean Architecture",
+      "Full-Stack, Mobile & GenAI | React | Next.js | Flutter | Node.js | FastAPI | Odoo | LLM, RAG & Gemini API | Clean Architecture",
     type: "website",
   },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-    >
-      <body className="min-h-screen bg-background text-foreground">
-        <CursorFollower />
-        <Navbar />
-        <main className="overflow-x-hidden">{children}</main>
-        <Footer />
-        <ChatBot />
+    <html lang="en" className={`${geistMono.variable} ${inter.variable} ${manrope.variable} antialiased`}>
+      <body>
+        <StageProvider>
+          <RadioProvider>
+            <SceneMount />
+            <Shell />
+            <RadioCard />
+            <main>{children}</main>
+            <Footer />
+            <ChatBot />
+            <RadioGate />
+          </RadioProvider>
+        </StageProvider>
       </body>
     </html>
   );

@@ -1,21 +1,11 @@
-import { Hero } from "@/components/Hero";
-import { Experience } from "@/components/Experience";
-import { Timeline } from "@/components/Timeline";
-import { Expertise } from "@/components/Expertise";
-import { Projects } from "@/components/Projects";
-import { Stats } from "@/components/Stats";
-import { Testimonials } from "@/components/Testimonials";
+import { Home } from "@/components/Panels";
+import { StageTrack } from "@/components/Stage";
 
-export default function Home() {
+export default function Page() {
   return (
     <>
-      <Hero />
-      <Experience />
-      <Timeline />
-      <Expertise />
-      <Projects />
-      <Stats />
-      <Testimonials />
+      <Home />
+      <StageTrack />
     </>
   );
 }

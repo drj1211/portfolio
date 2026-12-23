@@ -43,7 +43,7 @@ export default async function ProjectPage({ params }: Props) {
         style={{ background: `${project.color}10`, animationDelay: "5s" }}
       />
       <div
-        className="absolute bottom-20 left-[20%] w-[400px] h-[400px] aurora-blob bg-accent-pink/5"
+        className="absolute bottom-20 left-[20%] w-[400px] h-[400px] aurora-blob bg-accent/5"
         style={{ animationDelay: "10s" }}
       />
       <div className="absolute inset-0 grid-bg opacity-15" />
@@ -51,7 +51,7 @@ export default async function ProjectPage({ params }: Props) {
       <div className="relative z-10 mx-auto max-w-5xl px-4 sm:px-6">
         <AnimatedSection>
           <Link
-            href="/#projects"
+            href="/#work"
             className="inline-flex items-center gap-2 text-sm font-mono text-muted hover:text-foreground transition-colors mb-12 group"
           >
             <svg
@@ -295,7 +295,7 @@ export default async function ProjectPage({ params }: Props) {
         <AnimatedSection delay={0.1}>
           <div className="flex flex-col sm:flex-row items-center justify-between gap-6">
             <Link
-              href="/#projects"
+              href="/#work"
               className="inline-flex items-center gap-2 text-sm font-mono text-muted hover:text-foreground transition-colors group"
             >
               <svg
@@ -311,9 +311,9 @@ export default async function ProjectPage({ params }: Props) {
             </Link>
             <Link
               href="/contact"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold text-white transition-all duration-300 hover:scale-105 hover:shadow-[0_0_30px_rgba(247,37,133,0.3)]"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold text-white transition-all duration-300 hover:scale-105 hover:shadow-[0_0_30px_var(--glow)]"
               style={{
-                background: `linear-gradient(135deg, ${project.color}, var(--accent-pink))`,
+                background: `linear-gradient(135deg, ${project.color}, var(--accent))`,
               }}
             >
               Discuss This Project

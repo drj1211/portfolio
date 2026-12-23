@@ -58,24 +58,24 @@ const rules: MatchRule[] = [
     response: `Currently, Dhiraj is working as a **${siteData.experience[0].role}** at **${siteData.experience[0].company}** (${siteData.experience[0].period}).\n\n${siteData.summary[1]}`,
   },
   {
+    keywords: ["antino", "antino labs"],
+    response: `Dhiraj is currently a **${siteData.experience[0].role}** at **${siteData.experience[0].company}** (${siteData.experience[0].period}). This is his current role where he works across the full stack — Flutter and Kotlin on mobile, React on web, Node.js and FastAPI on the backend — and builds GenAI-backed features into client products.`,
+  },
+  {
     keywords: ["nsight", "consulting group"],
-    response: `Dhiraj is currently a **${siteData.experience[0].role}** at **${siteData.experience[0].company}** (${siteData.experience[0].period}). This is his current role where he builds scalable solutions across mobile, web, and backend.`,
+    response: `Dhiraj worked as **${siteData.experience[1].role}** at **${siteData.experience[1].company}** (${siteData.experience[1].period}), leading end-to-end development of Flutter apps for iOS, Android, and web.`,
   },
   {
     keywords: ["oodles", "oodles technology"],
-    response: `Dhiraj worked as **${siteData.experience[1].role}** at **${siteData.experience[1].company}** (${siteData.experience[1].period}).`,
-  },
-  {
-    keywords: ["key software"],
     response: `Dhiraj worked as **${siteData.experience[2].role}** at **${siteData.experience[2].company}** (${siteData.experience[2].period}).`,
   },
   {
-    keywords: ["schoolnet"],
+    keywords: ["key software"],
     response: `Dhiraj worked as **${siteData.experience[3].role}** at **${siteData.experience[3].company}** (${siteData.experience[3].period}).`,
   },
   {
     keywords: ["skill", "technology", "technologies", "tech stack", "languages", "frameworks", "tools", "proficient", "what do you know"],
-    response: `**Technical Skills:**\n\n${skillsList()}\n\nHis core strengths are in **React, Next.js, Flutter, Node.js, Kotlin & Python** with expertise in Clean Architecture and scalable systems.`,
+    response: `**Technical Skills:**\n\n${skillsList()}\n\nHis core strengths are in **Flutter, React, Next.js, Node.js, FastAPI & GenAI integration** with expertise in Clean Architecture and scalable systems.`,
   },
   {
     keywords: ["react", "next.js", "nextjs", "frontend", "web development"],
@@ -83,7 +83,7 @@ const rules: MatchRule[] = [
   },
   {
     keywords: ["flutter", "dart", "mobile development", "android", "ios", "cross-platform"],
-    response: `Flutter is one of Dhiraj's strongest suits! He has built multiple production apps:\n\n• **AAP Ka App** — Community Engagement (Android & iOS)\n• **Kuberha** — Retail Billing Automation (Android & iOS)\n• **CrystalEyes** — Crystal Identification (Android)\n• **Shoorah** — Mental Health Platform (Android, iOS & Web)\n• **My Mandi** — Hyperlocal Commerce (Android, iOS & Web)\n\nHe uses **BLoC, Provider, and Riverpod** for state management with **Clean Architecture**.\n\n${siteData.summary[3]}`,
+    response: `Flutter is one of Dhiraj's strongest suits! He has built multiple production apps:\n\n• **AAP Ka App** — Community Engagement (Android & iOS)\n• **Kuberha** — Retail Billing Automation (Android & iOS)\n• **CrystalEyes** — Crystal Identification (Android)\n• **Shoorah** — Mental Health Platform (Android, iOS & Web)\n• **My Mandi** — Hyperlocal Commerce (Android, iOS & Web)\n\nHe uses **BLoC, Provider, and GetX** for state management with **Clean Architecture**.\n\n${siteData.summary[3]}`,
   },
   {
     keywords: ["kotlin", "native android"],
@@ -94,8 +94,12 @@ const rules: MatchRule[] = [
     response: `Dhiraj works with **Python** and **Node.js** for backend development.\n\n${siteData.summary[3]}`,
   },
   {
-    keywords: ["node.js", "nodejs", "rest api", "graphql", "firebase"],
-    response: `On the backend, Dhiraj works with **Node.js**, **Python**, **REST APIs**, **GraphQL**, and **Firebase**.\n\n${siteData.summary[3]}`,
+    keywords: ["node.js", "nodejs", "fastapi", "odoo", "rest api", "firebase"],
+    response: `On the backend, Dhiraj works with **Node.js**, **FastAPI**, **Python**, **Odoo (ERP)**, **REST APIs**, and **Firebase**.\n\n${siteData.summary[3]}`,
+  },
+  {
+    keywords: ["genai", "gen ai", "llm", "rag", "qdrant", "gemini", "ai integration", "voice", "vision"],
+    response: `Dhiraj has hands-on **GenAI** experience:\n\n• **LLM integration** — LLM-driven voice and vision pipelines in production apps\n• **RAG** with **Qdrant** (vector DB)\n• **ASR & OCR** for voice- and image-based workflows\n• **Gemini API** integrations\n\nHe's built AI features like voice-driven billing (**Kuberha**), AI chat & image generation (**Casa Carigar**), and AI-powered therapy (**Shoorah**).`,
   },
   {
     keywords: ["project list", "projects", "portfolio", "what has he built", "developed", "show projects", "all projects"],
@@ -149,7 +153,7 @@ const rules: MatchRule[] = [
   },
   {
     keywords: ["architecture", "clean architecture", "design pattern", "approach", "methodology", "agile"],
-    response: `Dhiraj follows **Clean Architecture** principles across all projects.\n\n${siteData.summary[6]}\n\n• BLoC / Provider / Riverpod for state management\n• CI/CD pipelines for continuous delivery\n• Agile methodology with cross-functional teams\n• Unit and integration testing for code quality`,
+    response: `Dhiraj follows **Clean Architecture** principles across all projects.\n\n${siteData.summary[6]}\n\n• BLoC / Provider / GetX for state management\n• CI/CD pipelines for continuous delivery\n• Agile methodology with cross-functional teams\n• Unit and integration testing for code quality`,
   },
   {
     keywords: ["summary", "overview", "brief", "short intro"],
@@ -199,10 +203,11 @@ function buildProjectResponse(slug: string): string {
 function skillsList(): string {
   const groups: Record<string, string[]> = {
     "Frontend": ["React", "Next.js", "TypeScript", "Tailwind CSS"],
-    "Mobile": ["Flutter", "Dart", "Kotlin"],
-    "Backend": ["Node.js", "Python"],
-    "Data / Services": ["Firebase", "GraphQL", "REST APIs"],
-    "State Mgmt": ["Bloc", "Provider", "Riverpod"],
+    "Mobile": ["Flutter", "Dart", "Kotlin", "Swift", "Bluetooth BLE", "WebRTC", "WebSocket"],
+    "Backend": ["Node.js", "FastAPI", "Python", "Odoo (ERP)"],
+    "GenAI": ["LLM Integration", "RAG", "Qdrant", "ASR", "OCR", "Gemini API"],
+    "Data / Services": ["MySQL", "MongoDB", "Firebase", "REST APIs"],
+    "State Mgmt": ["BLoC", "Provider", "GetX"],
     "Practices": ["Clean Architecture", "CI/CD", "Git", "Agile"],
   };
   return Object.entries(groups)
@@ -292,7 +297,7 @@ function renderMarkdown(text: string) {
             href={match[5]}
             target={match[5].startsWith("http") ? "_blank" : undefined}
             rel={match[5].startsWith("http") ? "noopener noreferrer" : undefined}
-            className="text-accent-cyan underline underline-offset-2 hover:text-accent-light transition-colors"
+            className="text-accent underline underline-offset-2 hover:text-accent-light transition-colors"
           >
             {match[4]}
           </a>
@@ -362,7 +367,7 @@ export function ChatBot() {
   }, [hasInteracted]);
 
   const handleSend = useCallback(
-    (text?: string) => {
+    async (text?: string) => {
       const msgText = (text || input).trim();
       if (!msgText) return;
 
@@ -376,20 +381,43 @@ export function ChatBot() {
       setInput("");
       setIsTyping(true);
 
-      const delay = Math.min(400 + msgText.length * 10, 1200);
-      setTimeout(() => {
-        const response = findResponse(msgText);
+      try {
+        const historyPayload = messages
+          .filter((m) => m.sender === "user" || messages.indexOf(m) > 0)
+          .map((m) => ({
+            text: m.text,
+            sender: m.sender,
+          }));
+
+        const res = await fetch("/api/chat", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ message: msgText, history: historyPayload }),
+        });
+
+        const data = await res.json();
+        const responseText = data.response ?? findResponse(msgText);
         const botMsg: Message = {
           id: ++msgIdRef.current,
-          text: response,
+          text: responseText,
           sender: "bot",
           timestamp: new Date(),
         };
         setMessages((prev) => [...prev, botMsg]);
+      } catch {
+        const fallback = findResponse(msgText);
+        const botMsg: Message = {
+          id: ++msgIdRef.current,
+          text: fallback,
+          sender: "bot",
+          timestamp: new Date(),
+        };
+        setMessages((prev) => [...prev, botMsg]);
+      } finally {
         setIsTyping(false);
-      }, delay);
+      }
     },
-    [input]
+    [input, messages]
   );
 
   function handleSubmit(e: FormEvent) {
@@ -397,69 +425,41 @@ export function ChatBot() {
     handleSend();
   }
 
+  useEffect(() => {
+    const onOpen = () => { if (!isOpen) handleOpen(); };
+    const onToggle = () => { if (isOpen) setIsOpen(false); else handleOpen(); };
+    const onClose = () => setIsOpen(false);
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape" && isOpen && !document.querySelector("dialog[open]")) setIsOpen(false); };
+    window.addEventListener("open-chat", onOpen);
+    window.addEventListener("toggle-chat", onToggle);
+    window.addEventListener("close-chat", onClose);
+    document.addEventListener("keydown", onKey);
+    document.body.classList.toggle("chat-open", isOpen);
+    return () => {
+      window.removeEventListener("open-chat", onOpen);
+      window.removeEventListener("toggle-chat", onToggle);
+      window.removeEventListener("close-chat", onClose);
+      document.removeEventListener("keydown", onKey);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isOpen]);
+
   return (
     <>
       <motion.button
         onClick={() => (isOpen ? setIsOpen(false) : handleOpen())}
-        className="fixed bottom-5 right-5 sm:bottom-8 sm:right-8 z-[9990] w-14 h-14 sm:w-16 sm:h-16 rounded-full flex items-center justify-center shadow-2xl cursor-pointer"
-        style={{
-          background: "linear-gradient(135deg, #f72585, #7c3aed, #06d6a0)",
-          boxShadow: "0 0 30px rgba(124,58,237,0.4), 0 0 60px rgba(247,37,133,0.2)",
-        }}
-        whileHover={{ scale: 1.1 }}
-        whileTap={{ scale: 0.9 }}
+        className="fixed z-[9990] md:hidden round"
+        style={{ left: "var(--edge)", bottom: "max(12px, env(safe-area-inset-bottom))", width: 44, height: 44 }}
+        whileHover={{ scale: 1.05 }}
+        whileTap={{ scale: 0.95 }}
         aria-label={isOpen ? "Close chat" : "Open chat"}
       >
-        <AnimatePresence mode="wait" initial={false}>
-          {isOpen ? (
-            <motion.svg
-              key="close"
-              initial={{ rotate: -90, opacity: 0 }}
-              animate={{ rotate: 0, opacity: 1 }}
-              exit={{ rotate: 90, opacity: 0 }}
-              transition={{ duration: 0.2 }}
-              className="w-6 h-6 sm:w-7 sm:h-7 text-white"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-              strokeWidth={2}
-            >
-              <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
-            </motion.svg>
-          ) : (
-            <motion.svg
-              key="chat"
-              initial={{ scale: 0.5, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.5, opacity: 0 }}
-              transition={{ duration: 0.2 }}
-              className="w-6 h-6 sm:w-7 sm:h-7 text-white"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-              strokeWidth={1.5}
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                d="M8.625 12a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z"
-              />
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                d="M2.25 12.76c0 1.6 1.123 2.994 2.707 3.227 1.087.16 2.185.283 3.293.369V21l4.076-4.076a1.526 1.526 0 0 1 1.037-.443 48.282 48.282 0 0 0 5.386-.546c1.584-.233 2.707-1.626 2.707-3.228V6.741c0-1.602-1.123-2.995-2.707-3.228A48.394 48.394 0 0 0 12 3c-2.392 0-4.744.175-7.043.513C3.373 3.746 2.25 5.14 2.25 6.741v6.018Z"
-              />
-            </motion.svg>
-          )}
-        </AnimatePresence>
-
-        {!isOpen && (
-          <motion.div
-            className="absolute inset-0 rounded-full"
-            style={{ border: "2px solid rgba(124,58,237,0.4)" }}
-            animate={{ scale: [1, 1.5, 1.5], opacity: [0.6, 0, 0] }}
-            transition={{ duration: 2, repeat: Infinity, ease: "easeOut" }}
-          />
+        {isOpen ? (
+          <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+            <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        ) : (
+          <span className="text-[11px] font-semibold">AI</span>
         )}
       </motion.button>
 
@@ -470,12 +470,12 @@ export function ChatBot() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.95 }}
             transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed bottom-24 sm:bottom-28 right-3 sm:right-8 z-[9989] w-[calc(100vw-1.5rem)] sm:w-[400px] max-h-[70vh] sm:max-h-[550px] rounded-2xl overflow-hidden flex flex-col"
+            className="chat-panel fixed z-[9989] w-[calc(100vw-1.5rem)] sm:w-[400px] max-h-[70vh] sm:max-h-[550px] rounded-2xl overflow-hidden flex flex-col border border-line"
+            data-lenis-prevent
             style={{
-              background: "rgba(10, 10, 26, 0.95)",
-              border: "1px solid rgba(124, 58, 237, 0.2)",
+              background: "var(--glass-strong-bg)",
               boxShadow:
-                "0 0 40px rgba(124,58,237,0.15), 0 0 80px rgba(247,37,133,0.08), 0 25px 50px rgba(0,0,0,0.5)",
+                "0 30px 80px -20px rgba(0,0,0,0.45)",
               backdropFilter: "blur(24px) saturate(1.5)",
               WebkitBackdropFilter: "blur(24px) saturate(1.5)",
             }}
@@ -485,11 +485,11 @@ export function ChatBot() {
                 className="absolute inset-0"
                 style={{
                   background:
-                    "linear-gradient(135deg, rgba(247,37,133,0.08), rgba(124,58,237,0.06), rgba(6,214,160,0.04))",
+                    "var(--accent-dim)",
                 }}
               />
               <div className="relative flex items-center gap-3">
-                <div className="w-10 h-10 rounded-full bg-gradient-to-br from-accent-pink via-accent to-accent-cyan flex items-center justify-center text-white font-bold text-sm shrink-0">
+                <div className="w-10 h-10 rounded-full bg-accent text-accent-ink flex items-center justify-center font-bold text-sm shrink-0">
                   DS
                 </div>
                 <div className="min-w-0">
@@ -501,11 +501,13 @@ export function ChatBot() {
                     <span className="text-xs text-accent-green font-mono">Online</span>
                   </div>
                 </div>
+                <button type="button" className="chat-close" aria-label="Close chat" onClick={() => setIsOpen(false)}>×</button>
               </div>
             </div>
 
             <div
               ref={scrollRef}
+              data-lenis-prevent
               className="flex-1 overflow-y-auto px-4 py-4 space-y-4 min-h-0 scrollbar-thin"
               style={{ maxHeight: "calc(70vh - 160px)" }}
             >
@@ -520,7 +522,7 @@ export function ChatBot() {
                   <div
                     className={`relative max-w-[85%] px-4 py-3 rounded-2xl text-sm leading-relaxed ${
                       msg.sender === "user"
-                        ? "bg-gradient-to-r from-accent-pink/20 to-accent/20 text-foreground rounded-br-md"
+                        ? "bg-accent text-accent-ink rounded-br-md"
                         : "bg-surface/80 text-foreground/90 border border-border/30 rounded-bl-md"
                     }`}
                   >
@@ -575,13 +577,12 @@ export function ChatBot() {
                 whileTap={{ scale: 0.95 }}
                 className="shrink-0 w-10 h-10 rounded-xl flex items-center justify-center transition-all duration-200 disabled:opacity-30 cursor-pointer"
                 style={{
-                  background: input.trim()
-                    ? "linear-gradient(135deg, #f72585, #7c3aed)"
-                    : "rgba(124,58,237,0.1)",
+                  background: input.trim() ? "var(--accent)" : "var(--accent-dim)",
+                  color: input.trim() ? "var(--accent-ink)" : "var(--accent)",
                 }}
               >
                 <svg
-                  className="w-5 h-5 text-white"
+                  className="w-5 h-5"
                   fill="none"
                   viewBox="0 0 24 24"
                   stroke="currentColor"
