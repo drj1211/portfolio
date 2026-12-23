@@ -139,16 +139,23 @@ function addLeaves(at: THREE.Vector3, n: number, radius: number, hue: number, k:
   }
 }
 /** Smaller limbs forking off a branch, each ending in a cloud of leaves. */
-function addForks(b: (typeof BRANCH)[number], count: number) {
+function addForks(b: { curve: THREE.CatmullRomCurve3; id: number; hue: number; leaf: number; key?: number }, count: number) {
   for (let k = 0; k < count; k++) {
     const t = 0.32 + (0.56 * k) / Math.max(1, count - 1);
-    const base = b.curve.getPointAt(t), tan = b.curve.getTangentAt(t), sign = k % 2 ? 1 : -1, seed = b.id * 10 + k;
+    const base = b.curve.getPointAt(t), tan = b.curve.getTangentAt(t), sign = k % 2 ? 1 : -1, seed = (b.key ?? b.id) * 10 + k;
     const d = tan.clone().cross(UP).normalize().multiplyScalar(sign * 0.85).addScaledVector(tan, 0.5).addScaledVector(UP, 0.1 + 0.35 * rnd(seed, 9)).normalize();
     const L = 5 + 3.5 * rnd(seed, 10);
     const end = base.clone().addScaledVector(d, L).addScaledVector(UP, 0.8 + rnd(seed, 11));
     const g = 0.45 + 0.35 * t;
     addLimb(spline([base, base.clone().addScaledVector(d, L * 0.45).addScaledVector(UP, 0.2), end]), lerp(0.95, 0.3, t) * 0.55, 0.05, { branch: b.id, hue: b.hue, g0: g, g1: g + 0.2, strands: 3, segs: 16, radial: 6 });
     addLeaves(end, 34, 2.1, b.leaf, seed * 50);
+    for (let j = 0; j < 2; j++) { // twigs
+      const m = base.clone().addScaledVector(d, L * (0.4 + 0.25 * j)).addScaledVector(UP, 0.3);
+      const d2 = d.clone().add(V(rnd(seed, 60 + j) - 0.5, rnd(seed, 62 + j) * 0.9, rnd(seed, 64 + j) - 0.5).multiplyScalar(1.3)).normalize(), L2 = 2.5 + 2.5 * rnd(seed, 66 + j);
+      const e2 = m.clone().addScaledVector(d2, L2).addScaledVector(UP, 0.5);
+      addLimb(spline([m, m.clone().addScaledVector(d2, L2 * 0.5).addScaledVector(UP, 0.1), e2]), 0.13, 0.03, { branch: b.id, hue: b.hue, g0: g + 0.1, g1: g + 0.25, strands: 2, braid: 2, segs: 10, radial: 5 });
+      addLeaves(e2, 14, 1.2, b.leaf, seed * 50 + 500 + j * 30);
+    }
   }
 }
 
@@ -174,6 +181,26 @@ for (let k = 0; k < 7; k++) { // crown
   addLeaves(end, 60, 2.8, 0.2 + 0.12 * rnd(k, 42), 7000 + k * 80);
 }
 
+// boughs that carry no chapter: they fill out the tree between the four main branches
+([[25, -9, 15, 5], [-28, -7, 16, 6], [130, -8, 17, 4], [-150, -10, 16, 5], [40, 0, 17, 7], [-20, 6, 15, 6], [125, 5, 16, 6], [-110, 3, 14, 6], [-170, 2, 15, 5], [20, 12, 14, 7], [120, 14, 15, 6], [-40, 16, 14, 7], [-60, 10, 13, 7]] as const).forEach(([az, y, len, rise], k) => {
+  const dir = dirOf(az), side = dir.clone().cross(UP), base = V(0, y, 0), bend = (rnd(k, 100) - 0.5) * 6;
+  const curve = spline([base, base.clone().addScaledVector(dir, 4).addScaledVector(UP, 1), base.clone().addScaledVector(dir, len * 0.55).addScaledVector(UP, rise * 0.6).addScaledVector(side, bend), base.clone().addScaledVector(dir, len).addScaledVector(UP, rise).addScaledVector(side, bend * 0.4)]);
+  const g = lerp(0.08, 0.5, (y + 20) / 42), hue = (rnd(k, 101) - 0.5) * 0.7, leaf = 0.22 + 0.2 * rnd(k, 102);
+  addLimb(curve, 0.62, 0.14, { branch: 0, hue, g0: g, g1: g + 0.35, strands: 6, braid: 5, segs: 34, radial: 8 });
+  addForks({ curve, id: 0, hue, leaf, key: 40 + k }, 3);
+  addLeaves(curve.getPointAt(1), 26, 1.8, leaf, 9000 + k * 60);
+});
+// free timelines: thick tendrils rising all around the tree. Kept clear of the route, the worlds and the opening shot.
+const KEEP_OUT: [THREE.Vector3, number][] = [...BRANCH.flatMap((b) => [[b.world, 10], [b.tip, 9], ...[0.3, 0.5, 0.7, 0.9].map((t) => [b.curve.getPointAt(t), 5.5])] as [THREE.Vector3, number][]), ...SCREENS.map((c) => [c, 8] as [THREE.Vector3, number])];
+for (let k = 0, made = 0; k < 400 && made < 54; k++) {
+  const az = rnd(k, 110) * 360, r = 12 + 34 * rnd(k, 111), at = around(az, 0, r);
+  if (at.z > 6 && Math.abs(at.x) < at.z * 0.9) continue;
+  if (KEEP_OUT.some(([c, d]) => Math.hypot(c.x - at.x, c.z - at.z) < d)) continue;
+  made++;
+  const pts = Array.from({ length: 7 }, (_, i) => around(az + (rnd(k * 7 + i, 112) - 0.5) * 22, -32 + i * 13, r + (rnd(k * 7 + i, 113) - 0.5) * 6));
+  const thick = 0.14 + 0.22 * rnd(k, 114);
+  addLimb(spline(pts), thick, thick * 0.5, { branch: 0, hue: (rnd(k, 115) - 0.5) * 0.9, g0: 0.03, g1: 0.75, strands: 1, braid: 2, segs: 38, radial: 5 });
+}
 // The keeper's throne stands in front of the trunk; a bundle of timelines runs from each hand into the tree.
 const KEEPER = V(0, -20.6, 7.6);
 const HANDS = [V(-1.55, 2.55, 1.25), V(1.55, 2.55, 1.25)];
@@ -185,8 +212,8 @@ const HANDS = [V(-1.55, 2.55, 1.25), V(1.55, 2.55, 1.25)];
   });
 });
 // far timelines: tall wavering strands all around, as in a forest of other trees
-for (let k = 0; k < 80; k++) {
-  const az = rnd(k, 80) * 360, r = 34 + 60 * rnd(k, 81), seed = rnd(k, 82), hue = (rnd(k, 83) - 0.5) * 0.8, prev = V(), P = V();
+for (let k = 0; k < 190; k++) {
+  const az = rnd(k, 80) * 360, r = 30 + 66 * rnd(k, 81), seed = rnd(k, 82), hue = (rnd(k, 83) - 0.5) * 0.8, prev = V(), P = V();
   for (let i = 0; i <= 60; i++) {
     const t = i / 60, y = -34 + 96 * t, wob = 5 * Math.sin(t * 7 + seed * 30) + 2 * Math.sin(t * 19 + seed * 11);
     P.copy(around(az + wob * 1.2, y, r + 3 * Math.sin(t * 9 + seed * 50)));
@@ -663,7 +690,7 @@ function ProcessWorld() {
           <group key={s.step} position={[0, 0.2 + k * 0.35, -3.5 - k * 3.6]}>
             <mesh><torusGeometry args={[2.5 - k * 0.12, 0.07, 8, 6 + k * 2]} /><meshBasicMaterial color={new THREE.Color().setHSL(0.36 - k * 0.04, 1, 0.6).multiplyScalar(2.2)} toneMapped={false} /></mesh>
             <mesh><torusGeometry args={[2.72 - k * 0.12, 0.02, 6, 64]} /><meshBasicMaterial color="#e0ffcf" toneMapped={false} /></mesh>
-            <sprite position={[-3.9 - k * 1.5, 1.7 - k * 0.25, 0]} scale={[3.2, 1.2, 1]}><spriteMaterial map={labels[k]} transparent depthWrite={false} toneMapped={false} /></sprite>
+            <sprite position={[-3.6 - k * 1.1, 2.6 - k * 1.7, 0]} scale={[3.2, 1.2, 1]}><spriteMaterial map={labels[k]} transparent depthWrite={false} toneMapped={false} /></sprite>
           </group>
         ))}
       </group>
